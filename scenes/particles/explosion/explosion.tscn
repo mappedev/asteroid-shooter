@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d1aoj13nt5o0y"]
+
+[ext_resource type="Script" uid="uid://b82g5gbnb1p7p" path="res://scenes/particles/explosion/explosion.gd" id="1_pybja"]
+
+[sub_resource type="Gradient" id="Gradient_pakj8"]
+colors = PackedColorArray(0.84313726, 0.44313726, 0, 1, 1, 1, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_32hnq"]
+gradient = SubResource("Gradient_pakj8")
+
+[sub_resource type="Curve" id="Curve_3sqip"]
+_data = [Vector2(0, 1), 0.0, -2.1989, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_gn61d"]
+curve = SubResource("Curve_3sqip")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rvx3j"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 100.0
+initial_velocity_max = 400.0
+gravity = Vector3(0, 0, 0)
+scale_min = 5.0
+scale_max = 5.0
+scale_curve = SubResource("CurveTexture_gn61d")
+color_initial_ramp = SubResource("GradientTexture1D_32hnq")
+
+[node name="Explosion" type="GPUParticles2D" unique_id=155536888]
+emitting = false
+amount = 30
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_rvx3j")
+script = ExtResource("1_pybja")
+
+[connection signal="finished" from="." to="." method="_on_finished"]

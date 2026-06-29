@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://hr4j8shg04j2"]
+
+[ext_resource type="Texture2D" uid="uid://dc6r88cjcsavf" path="res://assets/sprites/powerupYellow_bolt.png" id="1_4i33q"]
+[ext_resource type="Script" uid="uid://dxo1sptwsjp4i" path="res://scenes/power_up/power_up.gd" id="1_82c1w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rvx3j"]
+size = Vector2(33, 34)
+
+[node name="PowerUp" type="Area2D" unique_id=1066707788]
+script = ExtResource("1_82c1w")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=437385578]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_rvx3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=746051947]
+texture = ExtResource("1_4i33q")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

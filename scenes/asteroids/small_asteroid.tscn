@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://f6e5rigvly0h"]
+
+[ext_resource type="Texture2D" uid="uid://cl8un08ma28u7" path="res://assets/sprites/rock-small.png" id="1_ckhff"]
+[ext_resource type="Script" uid="uid://ctba2mklcyvqr" path="res://scenes/asteroids/asteroid.gd" id="1_kfbcv"]
+[ext_resource type="PackedScene" uid="uid://d1aoj13nt5o0y" path="res://scenes/particles/explosion/explosion.tscn" id="2_ooo1b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rvx3j"]
+radius = 34.0
+
+[node name="SmallAsteroid" type="Area2D" unique_id=1011251687 groups=["asteroids"]]
+z_index = 2
+position = Vector2(0, -0.99999994)
+scale = Vector2(0.8, 0.8)
+script = ExtResource("1_kfbcv")
+explosion_scene = ExtResource("2_ooo1b")
+min_speed = 200.0
+max_speed = 300.0
+min_rotation = -180.0
+max_rotation = 180.0
+points = 15
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1436906359]
+position = Vector2(0, -2)
+shape = SubResource("CircleShape2D_rvx3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=254614631]
+texture = ExtResource("1_ckhff")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

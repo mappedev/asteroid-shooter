@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://u5uw7neu1ws5"]
+
+[ext_resource type="FontFile" uid="uid://cpol1bcfkd8dj" path="res://assets/fonts/Zyzol.otf" id="1_hylql"]
+
+[resource]
+font = ExtResource("1_hylql")
+font_size = 70
+font_color = Color(1, 0.42352942, 0.4117647, 1)
+outline_size = 10

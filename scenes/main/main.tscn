@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://cuprbq600w8r8"]
+
+[ext_resource type="Texture2D" uid="uid://cymnql4of0twx" path="res://assets/sprites/background.png" id="1_hyk8p"]
+[ext_resource type="PackedScene" uid="uid://u57j8cw0hyvx" path="res://scenes/player/player.tscn" id="3_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://bcvtlbaxm1gjp" path="res://scenes/spawners/asteroid_spawner.tscn" id="3_ow5a4"]
+[ext_resource type="PackedScene" uid="uid://cu6jk5s77dg6y" path="res://scenes/spawners/power_up_spawner.tscn" id="4_hujxm"]
+[ext_resource type="Script" uid="uid://xyo4epvcjfiq" path="res://scenes/main/game_over_trigger.gd" id="7_b1x3f"]
+[ext_resource type="PackedScene" uid="uid://bepttmp7eelca" path="res://scenes/ui/hud/hud.tscn" id="7_hujxm"]
+[ext_resource type="PackedScene" uid="uid://bfyi51n01aso3" path="res://scenes/ui/game_over/game_over_ui.tscn" id="8_yyfjg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rvx3j"]
+size = Vector2(1280, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s2st2"]
+size = Vector2(20, 731.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yq30u"]
+size = Vector2(20, 1014)
+
+[node name="Main" type="Node2D" unique_id=777641556]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2035224301]
+position = Vector2(576, 357)
+texture = ExtResource("1_hyk8p")
+
+[node name="Player" parent="." unique_id=2087141841 instance=ExtResource("3_k2fmo")]
+position = Vector2(85, 360)
+acceleration = 10.0
+deceleration = 8.0
+
+[node name="Walls" type="Node2D" parent="." unique_id=1177296949]
+metadata/_edit_group_ = true
+
+[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=1494558052]
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=910066922]
+position = Vector2(640, 0)
+shape = SubResource("RectangleShape2D_rvx3j")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=17215147]
+position = Vector2(0, 740)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=629803318]
+position = Vector2(640, -20)
+shape = SubResource("RectangleShape2D_rvx3j")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=801768689]
+position = Vector2(1270, -3)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=1555471703]
+position = Vector2(10, 359)
+shape = SubResource("RectangleShape2D_s2st2")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=2092703586]
+position = Vector2(-10, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=602791729]
+position = Vector2(10, 359)
+shape = SubResource("RectangleShape2D_s2st2")
+
+[node name="PowerUpSpawner" parent="." unique_id=471135273 instance=ExtResource("4_hujxm")]
+
+[node name="AsteroidSpawner" parent="." unique_id=635205230 instance=ExtResource("3_ow5a4")]
+position = Vector2(1366, 353)
+
+[node name="GameOverTrigger" type="Area2D" parent="." unique_id=1333698671]
+position = Vector2(-106, 0)
+script = ExtResource("7_b1x3f")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GameOverTrigger" unique_id=289377030]
+position = Vector2(0, 363)
+shape = SubResource("RectangleShape2D_yq30u")
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=606321917]
+
+[node name="HUD" parent="UILayer" unique_id=833438786 instance=ExtResource("7_hujxm")]
+metadata/_edit_lock_ = true
+
+[node name="GameOverUI" parent="UILayer" unique_id=2069777925 instance=ExtResource("8_yyfjg")]
+visible = false
+
+[connection signal="area_entered" from="GameOverTrigger" to="GameOverTrigger" method="_on_area_entered"]

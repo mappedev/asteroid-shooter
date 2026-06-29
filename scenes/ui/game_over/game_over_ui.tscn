@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://bfyi51n01aso3"]
+
+[ext_resource type="Script" uid="uid://drgi7sguttl5a" path="res://scenes/ui/game_over/game_over_ui.gd" id="1_1yph5"]
+[ext_resource type="LabelSettings" uid="uid://u5uw7neu1ws5" path="res://resources/fonts/zyzol_orange_70.tres" id="1_maawk"]
+[ext_resource type="LabelSettings" uid="uid://bx32n18b8l8w6" path="res://resources/fonts/zyzol_white_28.tres" id="2_fklrt"]
+[ext_resource type="FontFile" uid="uid://cpol1bcfkd8dj" path="res://assets/fonts/Zyzol.otf" id="3_0uvy0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1yph5"]
+font = ExtResource("3_0uvy0")
+font_color = Color(1, 0.42352942, 0.4117647, 0.8235294)
+
+[node name="GameOverUI" type="Control" unique_id=2069777925]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1yph5")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=809187991]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1147855417]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1744073107]
+layout_mode = 2
+
+[node name="GameOverLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=2032250658]
+layout_mode = 2
+text = "GAME OVER"
+label_settings = ExtResource("1_maawk")
+
+[node name="RestartLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=874613955]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Press space to restart"
+label_settings = ExtResource("2_fklrt")
+
+[node name="FinalScoreLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1300520528]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Your Score: 1000"
+label_settings = SubResource("LabelSettings_1yph5")

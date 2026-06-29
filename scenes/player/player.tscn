@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://u57j8cw0hyvx"]
+
+[ext_resource type="Texture2D" uid="uid://bkpsqraid8ewd" path="res://assets/sprites/ship.png" id="1_8afob"]
+[ext_resource type="Script" uid="uid://i2fw7vk1f0lc" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="PackedScene" uid="uid://bf1mlfeact1f4" path="res://scenes/laser/laser.tscn" id="2_gmlin"]
+
+[node name="Player" type="CharacterBody2D" unique_id=2087141841]
+z_index = 1
+script = ExtResource("1_dovo2")
+laser_scene = ExtResource("2_gmlin")
+speed = 450.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=636890876]
+rotation = 1.5707964
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_8afob")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=88285207]
+polygon = PackedVector2Array(-29, -50, 39, 0, -29, 49)
+
+[node name="DetectionArea" type="Area2D" parent="." unique_id=1434630903 groups=["player"]]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DetectionArea" unique_id=390828248]
+polygon = PackedVector2Array(-29, -50, 39, 0, -29, 49)
+
+[connection signal="area_entered" from="DetectionArea" to="." method="_on_detection_area_area_entered"]
